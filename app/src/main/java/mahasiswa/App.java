@@ -4,6 +4,7 @@
 package mahasiswa;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class App {
     public String getGreeting() {
@@ -11,22 +12,58 @@ public class App {
     }
 
     public static void main(String[] args) {
-        ArrayList<Mahasiswa> mahasiswas = new ArrayList<>();
+        ArrayList<Mahasiswa> database = new ArrayList<>();
+        MahasiswaInputer inputter = new MahasiswaInputer();
+        Scanner scanner = new Scanner(System.in);
+        IPKUpdater ipkUpdater = new IPKUpdater();
 
-        MahasiswaBuilder builder = new MahasiswaBuilder();
+        Boolean isExit = false;
 
-        for(int i = 0; i < 5; i++) {
-            Mahasiswa m = builder.build();
-            mahasiswas.add(m);
-            clearScreen();
+        while (!isExit) {
+            int menu = SafeCall.call(() -> {
+                System.out.println("Silahkan pilih menu");
+
+                System.out.println("1. Input Data");
+                System.out.println("2. Update IPK");
+                System.out.println("3. Tampilkan Data");
+                System.out.println("4. Exit");
+                int m = scanner.nextInt();
+
+                if (m < 1 || m > 4) {
+                    throw new RuntimeException("invalid input");
+                }
+
+                return m;
+            });
+
+            // Clean the remaining text in a loop
+            scanner.nextLine();
+
+            switch (menu) {
+            	case 1:
+                    inputter.input(database, 1);
+                    clearScreen();
+            		break;
+                case 2:
+                    ipkUpdater.run(database, scanner);
+                    break;
+                case 3:
+                    for (Mahasiswa m: database) {
+                        m.tampilkanInfo();
+                        System.out.println("\n==================================\n");
+                    }
+                    break;
+                case 4:
+                    isExit = true;
+                    break;
+            	default:
+            		break;
+            }
+
+
         }
 
-         System.out.println("\n==================================\n");
-
-        for (Mahasiswa m: mahasiswas) {
-            m.tampilkanInfo();
-            System.out.println("\n==================================\n");
-        }
+        scanner.close();
     }
 
     public static void clearScreen() {
