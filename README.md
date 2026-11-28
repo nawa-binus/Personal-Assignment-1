@@ -13,4 +13,5 @@ Buatlah program Java yang melakukan hal berikut:
 4. Buat 5 objek mahasiswa dengan data berbeda dan tampilkan seluruh informasinya di konsol.
 
 ### Hasil
-![Hasil Question 1](./screenshot/QUESTION 1.png)
+
+![Hasil Question 1](screenshot/QUESTION 1.png)
