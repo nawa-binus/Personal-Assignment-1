@@ -8,5 +8,5 @@ build
 .kotlin
 
 # # Ignore compiled Java classes and IDE build output
-# *.class
-# bin/
+*.class
+bin/
