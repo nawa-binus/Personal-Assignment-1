@@ -14,4 +14,4 @@ Buatlah program Java yang melakukan hal berikut:
 
 ### Hasil
 
-![Hasil Question 1](screenshot/QUESTION 1.png)
+![Hasil Question 1](images/QUESTION-1.png)
