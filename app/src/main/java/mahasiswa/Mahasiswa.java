@@ -29,6 +29,7 @@ public class Mahasiswa {
         System.out.println("Jurusan: " + this.jurusan);
         System.out.println("IPK: " + this.ipk);
         System.out.println("Status: " + this.cekKelulusan());
+        System.out.println("Predikat: " + this.hitungPredikat());
     }
 
     public String cekKelulusan() {
@@ -36,6 +37,18 @@ public class Mahasiswa {
             return "Lulus";
         } else {
             return "Belum Lulus";
+        }
+    }
+
+    public String hitungPredikat() {
+        if (this.ipk >= 3.75) {
+            return "Dengan Pujian";
+        } else if (this.ipk >= 3.50 && this.ipk < 3.75) {
+            return "Sangat Memuaskan";
+        } else if (this.ipk >= 3.00 && this.ipk < 3.50) {
+            return "Memuaskan";
+        } else {
+            return "Perlu Perbaikan";
         }
     }
 

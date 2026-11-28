@@ -26,3 +26,17 @@ Buatlah program Java yang melakukan hal berikut:
 4. Tambahkan method updateIpk(double ipkBaru) untuk memperbarui IPK salah satu mahasiswa berdasarkan input pengguna.
 5. Setelah IPK diperbarui, tampilkan kembali informasi mahasiswa dan status kelulusannya.
 ![Hasil Question 2](images/QUESTION-2.png)
+
+## QUESTION 3
+Tambahkan method `hitungPredikat()` untuk menentukan predikat akademik mahasiswa berdasarkan nilai IPK, dengan ketentuan berikut:
+
+| Rentang IPK       | Predikat            |
+|-------------------|---------------------|
+| IPK ≥ 3.75        | Dengan Pujian       |
+| 3.50 ≤ IPK < 3.75 | Sangat Memuaskan    |
+| 3.00 ≤ IPK < 3.50 | Memuaskan           |
+| IPK < 3.00        | Perlu Perbaikan     |
+
+Tampilkan hasil predikat bersama dengan data mahasiswa.
+
+![Hasil Question 3](images/QUESTION-3.png)
